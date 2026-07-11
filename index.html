@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>When Does GenAI Adoption Move from Experimentation to Scale?</title>
+<meta name="description" content="A PhD-level scrollytelling simulation of diffusion, percolation, and tipping points in workplace GenAI adoption, with Threshold and Segregation Theory." />
+<style>
+  :root{
+    --bg:#f7f4ee; --paper:#fffdf8; --ink:#24303a; --muted:#657384; --faint:#9aa7b3;
+    --line:#d8dedf; --panel:#ffffff; --panel2:#f1f7f6; --teal:#0f766e; --blue:#2563eb;
+    --green:#2f9e44; --amber:#e6a100; --red:#d94c4c; --gray:#aab2bd; --violet:#7357c8;
+    --shadow:0 22px 48px -30px rgba(36,48,58,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;}
+  a{color:var(--teal)}
+  .eyebrow{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:var(--teal);font-weight:700;}
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:0 7vw;position:relative;background:linear-gradient(135deg,#fffdf8 0%,#eef8f6 55%,#f7f4ee 100%);border-bottom:1px solid var(--line);}
+  .hero h1{font-size:clamp(2.1rem,6.1vw,4.8rem);line-height:1.02;margin:.38em 0 .22em;max-width:14ch;letter-spacing:-.045em;font-weight:850;}
+  .hero .sub{font-size:clamp(1rem,2.1vw,1.35rem);line-height:1.55;color:#526375;max-width:58ch;margin:.35em 0 0;}
+  .hero .thesis{margin-top:1.6em;max-width:58ch;padding:18px 20px;background:rgba(255,255,255,.74);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);color:#425160;line-height:1.62;}
+  .scrollcue{position:absolute;bottom:4vh;left:7vw;color:var(--faint);font-family:ui-monospace,monospace;font-size:.78rem;letter-spacing:.12em;animation:bob 2s ease-in-out infinite;}@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  .section{max-width:1080px;margin:0 auto;padding:9vh 7vw;}
+  .section h2{font-size:clamp(1.65rem,4vw,2.7rem);line-height:1.08;margin:.3em 0 .5em;letter-spacing:-.03em;}
+  .lede{font-size:1.05rem;line-height:1.72;color:#4f5f70;max-width:70ch;}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:2em;}
+  @media(max-width:920px){.cards{grid-template-columns:1fr 1fr}}@media(max-width:620px){.cards{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);}
+  .card .tag{font-family:ui-monospace,monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:800;margin-bottom:.8em;}
+  .card h3{font-size:1.08rem;margin:.1em 0 .55em;line-height:1.2;}
+  .card p{font-size:.94rem;line-height:1.62;color:#526273;margin:.35em 0;}
+  .card strong{color:var(--ink)}
+
+  .bridge{margin-top:20px;background:#f9fbfb;border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media(max-width:820px){.bridge{grid-template-columns:1fr}}
+  .equation{font-family:ui-monospace,monospace;background:#eef8f6;border:1px solid #cce7e3;border-radius:12px;padding:14px 16px;color:#245a55;line-height:1.55;}
+
+  .scrolly{display:grid;grid-template-columns:minmax(360px,1.05fr) minmax(360px,.95fr);gap:0;max-width:1240px;margin:0 auto;border-top:1px solid var(--line);}
+  .graphic{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:linear-gradient(90deg,var(--bg),rgba(255,255,255,.4));}
+  .stage{position:relative;width:100%;max-width:620px;}
+  canvas{width:100%;height:auto;display:block;border-radius:22px;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);}
+  .badge{position:absolute;left:16px;top:16px;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:14px;padding:10px 13px;backdrop-filter:blur(8px);min-width:220px;}
+  .badge .mode{font-weight:800;font-size:.95rem;}
+  .badge .cap{font-family:ui-monospace,monospace;font-size:.66rem;color:var(--muted);letter-spacing:.08em;margin-top:3px;text-transform:uppercase;}
+  .legend{position:absolute;left:16px;bottom:16px;display:grid;grid-template-columns:1fr 1fr;gap:7px;background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:14px;padding:10px 12px;backdrop-filter:blur(8px);}
+  .li{display:flex;gap:7px;align-items:center;font-size:.72rem;color:#516170;white-space:nowrap}.sw{width:11px;height:11px;border-radius:50%}.safe{background:var(--green)}.cautious{background:var(--amber)}.non{background:var(--gray)}.shadow{background:var(--red)}.bridgeSw{background:var(--blue)}.tipSw{background:var(--violet)}
+  .readout{position:absolute;right:16px;bottom:16px;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:14px;padding:10px 13px;text-align:right;backdrop-filter:blur(8px);font-family:ui-monospace,monospace;}
+  .readout .big{font-size:1.35rem;font-weight:900;color:var(--teal);line-height:1}.readout .small{font-size:.62rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;}
+
+  .steps{padding:0 0 35vh;}
+  .step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:6vh 8% 6vh 9%;opacity:.32;transition:opacity .35s ease;}
+  .step.active{opacity:1;}
+  .step .num{font-family:ui-monospace,monospace;color:var(--teal);font-size:.8rem;letter-spacing:.18em;font-weight:800;text-transform:uppercase;}
+  .step h2{font-size:clamp(1.45rem,3.1vw,2.15rem);line-height:1.12;margin:.35em 0 .45em;letter-spacing:-.025em;}
+  .step p{font-size:clamp(1rem,1.5vw,1.12rem);line-height:1.7;color:#465769;max-width:44ch;margin:.45em 0;}
+  .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:800;vertical-align:middle;}
+  .pDiff{background:#e8f5ff;color:#1d4ed8}.pPerc{background:#e8f7f2;color:#047857}.pTip{background:#f1eafe;color:#6d28d9}.pThr{background:#fff6d8;color:#a16207}.pSeg{background:#ffecec;color:#b91c1c}
+  .mini{margin-top:1em;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:14px;max-width:430px;color:#556575;font-size:.9rem;line-height:1.55;}
+
+  .summary{max-width:1080px;margin:0 auto;padding:9vh 7vw 10vh;}
+  .summary h2{font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:-.035em;margin:.3em 0 .4em;}
+  .matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:2em;}
+  @media(max-width:980px){.matrix{grid-template-columns:1fr 1fr}}@media(max-width:600px){.matrix{grid-template-columns:1fr}}
+  .m{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+  .m h3{font-size:.95rem;margin:.1em 0 .5em;}.m p{font-size:.86rem;line-height:1.55;color:#5a6978;margin:0;}
+  .final{background:linear-gradient(135deg,#eef8f6,#fffdf8);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .final .box{max-width:940px;margin:0 auto;padding:10vh 7vw;text-align:center;}
+  .final h2{font-size:clamp(1.85rem,5vw,3.4rem);line-height:1.07;letter-spacing:-.04em;margin:.2em 0 .4em;}.final p{font-size:1.08rem;line-height:1.72;color:#506070;}
+  footer{max-width:1080px;margin:0 auto;padding:5vh 7vw 8vh;color:var(--muted);font-size:.82rem;line-height:1.6;}
+  @media(max-width:850px){.scrolly{display:block}.graphic{height:58vh;z-index:5;border-bottom:1px solid var(--line)}.stage{max-width:460px}.step{min-height:auto;padding:9vh 7vw}.legend{display:none}.readout{right:12px;bottom:12px}.badge{left:12px;top:12px}.hero h1{max-width:16ch}}
+  @media (prefers-reduced-motion:reduce){.scrollcue{animation:none}.step{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="eyebrow">GenAI Adoption &middot; Diffusion &middot; Percolation &middot; Tipping Point</div>
+  <h1>When Does GenAI Adoption Move from Experimentation to Scale?</h1>
+  <p class="sub">A PhD-level scrollytelling simulation of GenAI adoption through <strong>diffusion</strong>, <strong>percolation</strong>, and <strong>tipping points</strong> &mdash; with Threshold and Segregation Theory as supporting mechanisms.</p>
+  <div class="thesis"><strong>Core thesis.</strong> GenAI adoption scales when local practices diffuse through enough connected teams, roles, and governance pathways to cross an organizational tipping point. The strategic question is not only how fast adoption accelerates, but what kind of adoption crosses that point: responsible, visible, inclusive adoption &mdash; or fragmented, uneven, shadow adoption.</div>
+  <div class="scrollcue">&darr; scroll</div>
+</section>
+
+<section class="section">
+  <div class="eyebrow">Working concepts and academic lens</div>
+  <h2>From isolated experiments to organizational scale</h2>
+  <p class="lede">This project treats workplace GenAI adoption as a complex adaptive system. The executive question is about moving from experimentation to scale. The academic question is about the mechanisms behind that transition: diffusion explains movement, percolation explains connectivity, and tipping points explain the system-level shift.</p>
+  <div class="cards">
+    <div class="card"><div class="tag">Intuition &middot; Coffee percolator</div><h3>Percolation begins as a simple everyday idea</h3><p>In a coffee percolator, water does not pass through every grain equally. It moves only when enough tiny gaps connect into a pathway. That everyday image helps explain why spread depends on connectivity, not only pressure or volume.</p></div>
+    <div class="card"><div class="tag">Scientific model &middot; Lattice</div><h3>A lattice makes connectivity visible</h3><p>In percolation theory, a lattice is a grid of possible sites or links. Some are open, some are blocked. The key question is whether open sites form a connected path across the system.</p></div>
+    <div class="card"><div class="tag">01 &middot; Diffusion</div><h3>How practices spread</h3><p>Prompts, workflows, confidence, risk perceptions, and norms move through peer contact, meetings, shared templates, and informal learning.</p></div>
+    <div class="card"><div class="tag">02 &middot; Percolation</div><h3>Whether spread can cross the system</h3><p>Adoption becomes organizational only when local clusters are connected by enough trusted pathways across teams, functions, and governance channels.</p></div>
+    <div class="card"><div class="tag">03 &middot; Tipping Point</div><h3>When local adoption becomes scale</h3><p>The tipping point is the transition where scattered experimentation becomes a visible organizational pattern with growing momentum.</p></div>
+    <div class="card"><div class="tag">04 &middot; Threshold Theory</div><h3>Why people join at different times</h3><p>Following Mark Granovetter&rsquo;s threshold view of collective behavior, individuals adopt when enough social proof, trust, usefulness, and policy clarity overcome hesitation.</p></div>
+    <div class="card"><div class="tag">05 &middot; Segregation Theory</div><h3>Why adoption clusters unevenly</h3><p>Following Thomas C. Schelling&rsquo;s segregation logic, local preferences and repeated decisions can produce visible clusters of safe users, cautious users, non-users, and shadow users.</p></div>
+    <div class="card"><div class="tag">06 &middot; Governance</div><h3>What kind of scale emerges</h3><p>Governance does not merely slow adoption. It shapes the pathway: whether diffusion becomes responsible scale or unobserved shadow scale.</p></div>
+  </div>
+  <div class="bridge">
+    <div><h3>From coffee percolator to workplace lattice</h3><p class="lede" style="font-size:.98rem">The coffee percolator gives the intuition: flow happens when enough gaps connect. The lattice gives the scientific abstraction: adoption can be modeled as open and closed sites or links. In a workplace, the &ldquo;open paths&rdquo; are trust, training, manager support, communities of practice, and clear governance. The &ldquo;blocked paths&rdquo; are uncertainty, silos, fear, low visibility, and unclear policy.</p></div>
+    <div class="equation">Adoption momentum &prop;<br>diffusion strength &times; network connectivity &times; governance clarity<br><br>Scale emerges when connected adoption clusters cross a tipping point.</div>
+  </div>
+</section>
+
+<main class="scrolly">
+  <div class="graphic">
+    <div class="stage">
+      <canvas id="viz" width="900" height="720" aria-label="GenAI adoption scrollytelling simulation"></canvas>
+      <div class="badge"><div class="mode" id="mode">Experimentation</div><div class="cap" id="cap">isolated local pilots</div></div>
+      <div class="legend">
+        <div class="li"><span class="sw safe"></span>Safe adopter</div><div class="li"><span class="sw cautious"></span>Cautious</div>
+        <div class="li"><span class="sw non"></span>Non-user</div><div class="li"><span class="sw shadow"></span>Shadow use</div>
+        <div class="li"><span class="sw bridgeSw"></span>Bridge path</div><div class="li"><span class="sw tipSw"></span>Tipping point</div>
+      </div>
+      <div class="readout"><div class="big" id="metric">8%</div><div class="small" id="metricLabel">connected adoption</div></div>
+    </div>
+  </div>
+  <div class="steps">
+    <section class="step active" data-step="0"><div class="num">Step 01 &middot; Puzzle</div><h2>Experimentation is not yet scale.</h2><p>Many organizations already have GenAI pilots, early adopters, and scattered use cases. But scattered use is not the same as organizational capability.</p><div class="mini">Executive question: when do local experiments become repeatable, visible, and governed practice?</div></section>
+    <section class="step" data-step="1"><div class="num"><span class="pill pDiff">Diffusion</span> Step 02</div><h2>Adoption begins through local diffusion.</h2><p>GenAI practices spread through contact: a prompt, a workflow, a shortcut, a success story, or a lesson learned moves from one person to another.</p><div class="mini">Diffusion explains movement: how knowledge, confidence, and habits travel through workplace relationships.</div></section>
+    <section class="step" data-step="2"><div class="num"><span class="pill pThr">Threshold</span> Step 03</div><h2>Individuals do not adopt at the same time.</h2><p>Each person has a different threshold. Some adopt after seeing one trusted peer succeed. Others need training, manager support, policy clarity, or strong evidence of value.</p><div class="mini">Threshold Theory explains heterogeneous readiness: adoption is conditional, not automatic.</div></section>
+    <section class="step" data-step="3"><div class="num"><span class="pill pSeg">Segregation</span> Step 04</div><h2>Adoption clusters before it scales.</h2><p>Early adopters often cluster with similar users. Cautious groups stay cautious. Some teams become AI-enabled while others remain disconnected.</p><div class="mini">Segregation Theory explains why adoption is uneven even when the average adoption rate rises.</div></section>
+    <section class="step" data-step="4"><div class="num"><span class="pill pPerc">Percolation</span> Step 05</div><h2>Connectivity determines whether adoption can cross the organization.</h2><p>Think of a coffee percolator: water moves through coffee grounds only when enough small openings connect. In a lattice model, those openings become open sites or links. In a workplace, they are trust pathways, training channels, manager support, and communities of practice.</p><div class="mini">The key is not only how many adopters exist, but whether they form a connected component across the organizational lattice.</div></section>
+    <section class="step" data-step="5"><div class="num"><span class="pill pPerc">Percolation</span> Step 06</div><h2>Near the critical point, small bridges matter.</h2><p>At the edge of scale, one AI champion, manager endorsement, community of practice, or cross-functional use case can connect previously separate clusters.</p><div class="mini">Near the percolation threshold, small structural interventions can create large system effects.</div></section>
+    <section class="step" data-step="6"><div class="num"><span class="pill pTip">Tipping Point</span> Step 07</div><h2>The tipping point is the transition from local adoption to organizational momentum.</h2><p>This is not simply a higher adoption count. It is the moment when connected clusters allow adoption to continue spreading across the workplace as a visible pattern.</p><div class="mini">Below: isolated experiments. Near: unstable transition. Above: connected scale.</div></section>
+    <section class="step" data-step="7"><div class="num">Step 08 &middot; Governance</div><h2>What crosses the tipping point matters.</h2><p>Adoption can scale responsibly, or it can scale as shadow use. Governance shapes the direction of diffusion by making safe practices easier to see, repeat, and trust.</p><div class="mini">Clear policy, approved tools, training, human review, and communities of practice turn hidden diffusion into responsible scale.</div></section>
+    <section class="step" data-step="8"><div class="num">Step 09 &middot; Scale</div><h2>Responsible scale is connected, governed, and inclusive.</h2><p>The goal is not only to accelerate GenAI use. The goal is to help useful practices diffuse, ensure adoption pathways percolate across the organization, and guide the tipping point toward responsible value.</p><div class="mini">The strategic challenge: accelerate the right behavior, not just any behavior.</div></section>
+  </div>
+</main>
+
+<section class="summary">
+  <div class="eyebrow">Conceptual map</div>
+  <h2>Five lenses, one adoption system</h2>
+  <p class="lede">The scrollytelling keeps diffusion, percolation, and tipping points at the center. The coffee percolator provides the everyday intuition, the lattice provides the modeling abstraction, and Threshold and Segregation Theory explain the micro-decisions and clustering patterns underneath the system-level transition.</p>
+  <div class="matrix">
+    <div class="m"><h3>Diffusion</h3><p>How prompts, workflows, confidence, and norms spread through local contact.</p></div>
+    <div class="m"><h3>Percolation</h3><p>Whether enough open sites or links exist on the workplace lattice for adoption to cross organizational boundaries.</p></div>
+    <div class="m"><h3>Tipping Point</h3><p>The transition from scattered experimentation to organizational momentum.</p></div>
+    <div class="m"><h3>Thresholds</h3><p>Why individuals require different levels of social proof, clarity, and value before adopting.</p></div>
+    <div class="m"><h3>Segregation</h3><p>Why adoption forms clusters of safe users, cautious users, non-users, and shadow users.</p></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="box">
+    <div class="eyebrow">Final insight</div>
+    <h2>Scale is a network transition, not just a rollout milestone.</h2>
+    <p>GenAI adoption moves from experimentation to scale when diffusion, percolation, and tipping dynamics align. The coffee percolator gives the intuition: flow requires connected openings. The lattice gives the model: scale emerges when open adoption pathways connect across the system. Threshold Theory explains who joins and when. Segregation Theory explains why adoption remains uneven. Governance determines whether the behavior that crosses the tipping point is responsible, visible, and valuable.</p>
+  </div>
+</section>
+
+<footer>
+  <strong>Academic note.</strong> This page is a conceptual scrollytelling simulation, not a claim about one specific organization. It uses workplace GenAI adoption as a working context to make diffusion, percolation, tipping points, Threshold Theory, and Segregation Theory visible and discussable. Suggested repository description: &ldquo;A scrollytelling simulation of how GenAI adoption moves from experimentation to scale through diffusion, percolation, tipping points, threshold behavior, segregation, and governance.&rdquo;
+</footer>
+
+<script>
+(function(){
+  const canvas=document.getElementById('viz'); const ctx=canvas.getContext('2d');
+  const mode=document.getElementById('mode'), cap=document.getElementById('cap'), metric=document.getElementById('metric'), metricLabel=document.getElementById('metricLabel');
+  const W=canvas.width,H=canvas.height; const N=13; const pad=82; const gap=(W-2*pad)/(N-1); let step=0; let t=0;
+  function rand(i){let x=Math.sin(i*999.231)*43758.5453; return x-Math.floor(x)}
+  const nodes=[];
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const id=y*N+x; const jitter= rand(id)-.5; const jitter2=rand(id+7)-.5;
+    nodes.push({id,x,y,px:pad+x*gap+jitter*8,py:pad+y*gap+jitter2*8,thr:0.15+rand(id+30)*0.7});
+  }
+  const clusters=[
+    {cx:3,cy:3,r:1.5,type:'safe'}, {cx:9,cy:3,r:1.35,type:'safe'}, {cx:4,cy:9,r:1.6,type:'safe'},
+    {cx:9,cy:9,r:1.4,type:'shadow'}, {cx:6,cy:6,r:1.2,type:'cautious'}
+  ];
+  const meta=[
+    ['Experimentation','isolated local pilots','8%','connected adoption'],['Diffusion','practices spread locally','17%','visible adoption'],['Thresholds','readiness varies','24%','adoption readiness'],['Segregation','clusters form','31%','clustered adoption'],['Percolation','bridges determine reach','38%','connected pathways'],['Critical connectivity','one bridge changes reach','49%','near threshold'],['Tipping Point','local becomes organizational','68%','connected adoption'],['Governance-guided scale','safe pathways dominate','74%','safe adoption'],['Responsible scale','visible, governed, inclusive','81%','responsible scale']
+  ];
+  function status(n){
+    if(step===0){return (n.x===3&&n.y===3)||(n.x===9&&n.y===8)?'safe':(rand(n.id+2)<.22?'cautious':'non')}
+    if(step===1){let d=Math.hypot(n.x-3,n.y-3); if(d<1+step*.45||Math.hypot(n.x-9,n.y-8)<1.6)return 'safe'; return rand(n.id+3)<.28?'cautious':'non'}
+    if(step===2){if(n.thr<.28 || Math.hypot(n.x-3,n.y-3)<2.1 || Math.hypot(n.x-9,n.y-8)<2.1)return 'safe'; if(n.thr>.62)return 'non'; return 'cautious'}
+    if(step===3){for(const c of clusters){if(Math.hypot(n.x-c.cx,n.y-c.cy)<c.r+0.5)return c.type} return rand(n.id+5)<.4?'cautious':'non'}
+    if(step===4){for(const c of clusters){if(Math.hypot(n.x-c.cx,n.y-c.cy)<c.r+0.7)return c.type} if((n.x===6&&n.y===3)||(n.x===6&&n.y===9))return 'cautious'; return rand(n.id+5)<.34?'cautious':'non'}
+    if(step===5){for(const c of clusters){if(Math.hypot(n.x-c.cx,n.y-c.cy)<c.r+0.95)return c.type==='shadow'?'shadow':'safe'} if((n.x>=5&&n.x<=7&&n.y===6)||(n.y>=4&&n.y<=8&&n.x===6))return 'safe'; return rand(n.id+10)<.26?'cautious':'non'}
+    if(step===6){if((n.x+n.y)>5 && (n.x+n.y)<19 && rand(n.id+12)>.08)return 'safe'; if(n.x>8&&n.y>8)return 'shadow'; return rand(n.id+4)<.18?'cautious':'non'}
+    if(step===7){if((n.x+n.y)>4 && (n.x+n.y)<20 && rand(n.id+19)>.05)return 'safe'; if(n.x>9&&n.y>9&&rand(n.id+33)<.38)return 'shadow'; return rand(n.id+8)<.15?'cautious':'non'}
+    if(step===8){if(rand(n.id+21)<.82)return 'safe'; if(rand(n.id+6)<.08)return 'shadow'; return rand(n.id+3)<.5?'cautious':'non'}
+  }
+  function color(s){return {safe:'#2f9e44',cautious:'#e6a100',non:'#aab2bd',shadow:'#d94c4c'}[s]||'#aab2bd'}
+  function drawGrid(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle='#fffdf8'; ctx.fillRect(0,0,W,H);
+    ctx.save(); ctx.globalAlpha=.55; ctx.strokeStyle='#dbe3e4'; ctx.lineWidth=1;
+    for(let i=0;i<N;i++){ctx.beginPath();ctx.moveTo(pad,i*gap+pad);ctx.lineTo(W-pad,i*gap+pad);ctx.stroke();ctx.beginPath();ctx.moveTo(i*gap+pad,pad);ctx.lineTo(i*gap+pad,H-pad);ctx.stroke();}
+    ctx.restore();
+  }
+  function link(a,b,c='#2563eb',alpha=.45,w=3){ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(a.px,a.py);ctx.lineTo(b.px,b.py);ctx.stroke();ctx.restore();}
+  function drawLinks(){
+    const s=step;
+    const active=nodes.filter(n=>status(n)==='safe'||status(n)==='shadow');
+    // Local diffusion links
+    if(s>=1){active.forEach(a=>{active.forEach(b=>{if(b.id>a.id){const d=Math.hypot(a.x-b.x,a.y-b.y); if(d>0&&d<1.55) link(a,b,'#6aa8e8',.16,2)}})});}
+    // Percolation bridges
+    if(s>=4){[[3,3,6,3],[6,3,9,3],[4,9,6,6],[6,6,9,9],[6,6,9,3]].forEach((e,i)=>{const a=nodes[e[1]*N+e[0]],b=nodes[e[3]*N+e[2]]; link(a,b,i===3&&s<7?'#d94c4c':'#2563eb',s>=5?.56:.25,s>=5?5:3);});}
+    if(s>=6){[[3,3,6,6],[6,6,9,3],[6,6,4,9],[6,6,9,9]].forEach(e=>link(nodes[e[1]*N+e[0]],nodes[e[3]*N+e[2]],'#7357c8',.7,6));}
+  }
+  function drawNodes(){
+    nodes.forEach(n=>{
+      const st=status(n); let r=11; if(step===2) r=8+10*(1-n.thr); if(step===6&&Math.abs(n.x+n.y-12)<2) r=14;
+      ctx.beginPath();ctx.arc(n.px,n.py,r,0,Math.PI*2);ctx.fillStyle=color(st);ctx.fill();ctx.lineWidth=2;ctx.strokeStyle='#fffdf8';ctx.stroke();
+      if(step===2){ctx.fillStyle='#24303a';ctx.font='10px ui-monospace';ctx.textAlign='center';ctx.fillText(Math.round(n.thr*100),n.px,n.py+3)}
+    });
+  }
+  function drawAnnotations(){
+    ctx.font='700 18px ui-sans-serif';ctx.textAlign='left';ctx.fillStyle='#24303a';
+    if(step===0){ctx.fillText('Scattered pilots',72,54)}
+    if(step===1){ctx.fillText('Diffusion: local spread through peer contact',72,54)}
+    if(step===2){ctx.fillText('Thresholds: each agent requires different social proof',72,54)}
+    if(step===3){ctx.fillText('Segregation: adoption clusters unevenly',72,54)}
+    if(step===4){ctx.fillText('Percolation: are clusters connected enough?',72,54)}
+    if(step===5){ctx.fillText('Near critical connectivity: bridge positions matter',72,54)}
+    if(step===6){ctx.fillStyle='#7357c8';ctx.fillText('TIPPING POINT: local clusters become organizational momentum',72,54); drawCurve();}
+    if(step===7){ctx.fillText('Governance changes what scales',72,54)}
+    if(step===8){ctx.fillText('Responsible scale: connected, visible, governed',72,54)}
+  }
+  function drawCurve(){
+    const x0=565,y0=95,w=240,h=140; ctx.save();ctx.globalAlpha=.95;ctx.fillStyle='rgba(255,255,255,.86)';ctx.strokeStyle='#d8dedf';ctx.lineWidth=1;roundRect(x0,y0,w,h,14);ctx.fill();ctx.stroke();
+    ctx.strokeStyle='#cad4d5';ctx.beginPath();ctx.moveTo(x0+28,y0+h-28);ctx.lineTo(x0+w-18,y0+h-28);ctx.moveTo(x0+28,y0+h-28);ctx.lineTo(x0+28,y0+18);ctx.stroke();
+    ctx.strokeStyle='#7357c8';ctx.lineWidth=4;ctx.beginPath();for(let i=0;i<100;i++){let x=i/99;let y=1/(1+Math.exp(-12*(x-.54)));let px=x0+28+x*(w-56);let py=y0+h-28-y*(h-55); if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}ctx.stroke();
+    ctx.fillStyle='#7357c8';ctx.beginPath();ctx.arc(x0+28+.54*(w-56),y0+h-28-.5*(h-55),6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#526273';ctx.font='11px ui-monospace';ctx.fillText('transition',x0+122,y0+65);ctx.fillText('connectivity',x0+88,y0+h-10);ctx.restore();
+  }
+  function roundRect(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+  function draw(){t+=.01; const m=meta[step]; mode.textContent=m[0]; cap.textContent=m[1]; metric.textContent=m[2]; metricLabel.textContent=m[3]; drawGrid(); drawLinks(); drawNodes(); drawAnnotations(); requestAnimationFrame(draw)}
+  const steps=[...document.querySelectorAll('.step')]; const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.remove('active')); e.target.classList.add('active'); step=+e.target.dataset.step;}})},{threshold:.55}); steps.forEach(s=>obs.observe(s)); draw();
+})();
+</script>
+</body>
+</html>
