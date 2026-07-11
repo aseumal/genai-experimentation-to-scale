@@ -1,6 +1,6 @@
 # GenAI Adoption: From Experimentation to Scale
 
-A PhD-level scrollytelling simulation of workplace GenAI adoption through **diffusion**, **percolation**, and **tipping points**, with **Threshold Theory** and **Segregation Theory** as supporting mechanisms.
+A scrollytelling simulation of workplace GenAI adoption through **diffusion**, **percolation**, and **tipping points**, with **Threshold Theory** and **Segregation Theory** as supporting mechanisms.
 
 [→ View the live scrollytelling page](https://aseumal.github.io/genai-experimentation-to-scale/)
 
